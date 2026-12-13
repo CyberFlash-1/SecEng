@@ -1,6 +1,6 @@
 # Syslog Firewall Logs to Elastic
 
-**Video walkthrough:** [paste video link]
+**Video walkthrough:** (https://www.youtube.com/watch?v=0kJLfCFX6x4)
 
 ## Goal
 Collect firewall syslog with Elastic Agent on a RHEL VM, parse it into ECS fields, and alert on a port scan.
