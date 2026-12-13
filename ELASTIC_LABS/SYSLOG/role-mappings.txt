@@ -1,0 +1,23 @@
+PUT /_security/role_mapping/ad-elastic-admins
+{
+  "enabled": true,
+  "roles": ["superuser"],
+  "rules": {
+    "all": [
+      { "field": { "realm.name": "ad1" } },
+      { "field": { "groups": "<ADMIN_GROUP_DN>" } }
+    ]
+  }
+}
+
+PUT /_security/role_mapping/ad-elastic-readers
+{
+  "enabled": true,
+  "roles": ["viewer"],
+  "rules": {
+    "all": [
+      { "field": { "realm.name": "ad1" } },
+      { "field": { "groups": "<READER_GROUP_DN>" } }
+    ]
+  }
+}
