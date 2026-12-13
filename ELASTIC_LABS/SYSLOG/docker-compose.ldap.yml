@@ -1,0 +1,28 @@
+x-es-ldap: &es-ldap
+  extra_hosts:
+    - "<DC_FQDN>:${DC_IP}"
+  environment:
+    - LDAP_BIND_PASSWORD=${LDAP_BIND_PASSWORD}
+    - xpack.security.authc.realms.native.native1.order=0
+    - xpack.security.authc.realms.active_directory.ad1.order=1
+    - xpack.security.authc.realms.active_directory.ad1.domain_name=<AD_DOMAIN>
+    - xpack.security.authc.realms.active_directory.ad1.url=ldaps://<DC_FQDN>:636
+    - xpack.security.authc.realms.active_directory.ad1.bind_dn=<BIND_ACCOUNT_UPN>
+    - xpack.security.authc.realms.active_directory.ad1.ssl.certificate_authorities=ldap-certs/<CA_FILENAME>.pem
+    - xpack.security.authc.realms.active_directory.ad1.unmapped_groups_as_roles=false
+  volumes:
+    - ./ldap-certs:/usr/share/elasticsearch/config/ldap-certs:ro
+  entrypoint:
+    - /bin/bash
+    - -c
+    - |
+      set -e
+      [ -f config/elasticsearch.keystore ] || bin/elasticsearch-keystore create
+      printf '%s' "$$LDAP_BIND_PASSWORD" | bin/elasticsearch-keystore add -x -f \
+        xpack.security.authc.realms.active_directory.ad1.secure_bind_password
+      exec /bin/tini -- /usr/local/bin/docker-entrypoint.sh eswrapper
+
+services:
+  es01: *es-ldap
+  es02: *es-ldap
+  es03: *es-ldap
