@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          "<%{NONNEGINT:log.syslog.priority:int}>%{SYSLOGTIMESTAMP} %{HOSTNAME:observer.name} filter: action=%{WORD:event.action} src=%{IP:source.ip} spt=%{NONNEGINT:source.port:int} dst=%{IP:destination.ip} dpt=%{NONNEGINT:destination.port:int} proto=%{WORD:network.transport}"
+        ]
+      }
+    },
+    { "set": { "field": "observer.type", "value": "firewall" } },
+    { "set": { "field": "event.category", "value": ["network"] } }
+  ],
+  "on_failure": [
+    { "set": { "field": "error.message", "value": "{{ _ingest.on_failure_message }}" } }
+  ]
+}
