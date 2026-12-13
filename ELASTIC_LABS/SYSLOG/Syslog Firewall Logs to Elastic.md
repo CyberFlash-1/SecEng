@@ -19,9 +19,9 @@ Elasticsearch ingest pipeline "lab-firewall" --> Kibana Discover and Security al
 ## Files
 | File | Purpose |
 |---|---|
-| [configs/open-port.sh](ELASTIC_LABS/SYSLOG/open-port.sh) | Opens UDP 5514 on the RHEL VM |
-| [configs/lab-firewall-pipeline.json](ELASTIC_LABS/SYSLOG/lab-firewall-pipeline.json) | Ingest pipeline that maps raw lines to ECS |
-| [Send-TestFirewallLogs.ps1](ELASTIC_LABS/SYSLOG/Send-TestFirewallLogs.ps1) | Sends 30 test "block" events |
+| [open-port.sh](open-port.sh) | Opens UDP 5514 on the RHEL VM |
+| [lab-firewall-pipeline.json](lab-firewall-pipeline.json) | Ingest pipeline that maps raw lines to ECS |
+| [Send-TestFirewallLogs.ps1](Send-TestFirewallLogs.ps1) | Sends 30 test "block" events |
 
 ## Steps
 1. Open UDP 5514 on the VM and check the agent with `sudo elastic-agent status`.
