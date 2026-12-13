@@ -21,10 +21,10 @@ User --> Kibana --> Elasticsearch (es01, es02, es03) --LDAPS 636--> Domain Contr
 ## Files
 | File | Purpose |
 |---|---|
-| [scripts/New-ElasticAdObjects.ps1](scripts/New-ElasticAdObjects.ps1) | Creates the bind account and security groups |
+| [New-ElasticAdObjects.ps1](New-ElasticAdObjects.ps1) | Creates the bind account and security groups |
 | [docker-compose.ldap.yml](docker-compose.ldap.yml) | Compose override that adds the AD realm |
 | [.env.example](.env.example) | Variables to add to your `.env` |
-| [requests/role-mappings.txt](requests/role-mappings.txt) | Dev Tools requests that map AD groups to roles |
+| [role-mappings.txt](role-mappings.txt) | Dev Tools requests that map AD groups to roles |
 
 ## Steps
 1. Create the bind account (no Domain Admin rights) and the two groups.
